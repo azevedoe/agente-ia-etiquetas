@@ -77,10 +77,7 @@ def _normalize_hit(item: dict[str, Any]) -> dict[str, Any]:
 
 def _ddgs_text(query: str, max_results: int) -> list[dict[str, Any]]:
     """Busca texto via ddgs, sem Wikipedia (backends explícitos, um a um)."""
-    try:
-        from ddgs import DDGS
-    except ImportError:  # pragma: no cover
-        from duckduckgo_search import DDGS  # type: ignore
+    from ddgs import DDGS
 
     collected: list[dict[str, Any]] = []
     for backend in DDGS_BACKENDS:
